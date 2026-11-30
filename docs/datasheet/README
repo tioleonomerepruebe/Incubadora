@@ -6,17 +6,17 @@ Este directorio contiene las hojas de datos técnicas (*datasheets*) de los comp
 
 | Componente | Función | Especificaciones Clave | Interfaz / Control |
 | :--- | :--- | :--- | :--- |
-| **BTS7960** | Driver de potencia (medio puente) | Alimentación $5.5\text{ V} - 27.5\text{ V}$, límite de corriente $43\text{ A}$ típ., $R_{DS(on)} \approx 16\text{ m}\Omega$, protección térmica y contra cortocircuitos. | Lógica $3.3\text{ V} / 5\text{ V}$, PWM hasta $25\text{ kHz}$, pin de diagnóstico `IS`. |
-| **TEC1-12706** | Celda Peltier (termoeléctrica) | $V_{max} = 14.4\text{ V} - 16.4\text{ V}$, $I_{max} = 6.4\text{ A}$, $Q_{max} = 50\text{ W} - 57\text{ W}$, $\Delta T_{max} = 66\ ^\circ\text{C} - 75\ ^\circ\text{C}$, $T_{max} = 138\ ^\circ\text{C}$. | Potencia DC (controlada mediante puente H / PWM). |
-| **IRF520** | MOSFET de potencia canal N | $V_{DS} = 100\text{ V}$, $I_D = 9.2\text{ A}$ ($25\ ^\circ\text{C}$), $R_{DS(on)} = 0.27\ \Omega$ ($V_{GS} = 10\text{ V}$). | Disparo por compuerta ($V_{GS(th)} = 2.0\text{ V} - 4.0\text{ V}$). |
-| **LM2596** | Regulador reductor (Step-Down) | Entrada $4.5\text{ V} - 40\text{ V}$, salida fija ($3.3\text{ V}, 5\text{ V}, 12\text{ V}$) o ajustable ($1.2\text{ V} - 37\text{ V}$) hasta $3\text{ A}$, frecuencia fija $150\text{ kHz}$. | Pin de habilitación lógica $\overline{\text{ON}}/\text{OFF}$. |
-| **AM2302 (DHT22)** | Sensor de temperatura y humedad | Alimentación $3.3\text{ V} - 5.5\text{ V}$, rango $-40\ ^\circ\text{C}$ a $80\ ^\circ\text{C}$ ($\pm 0.5\ ^\circ\text{C}$) y $0\% - 100\%$ RH ($\pm 2\%$ RH). | Bus digital propietario de 1 cable (muestreo máx. cada $2\text{ s}$). |
-| **SSD1306** | Controlador de pantalla OLED | Matriz de $128 \times 64$ píxeles, lógica $V_{DD} = 1.65\text{ V} - 3.3\text{ V}$, bomba de carga interna para panel ($7\text{ V} - 15\text{ V}$). | Configurable por pines `BS[2:0]` (I²C, SPI 3/4 hilos, paralelo 8 bits). |
-| **KSD301** | Termostato bimetálico de seguridad | Capacidad hasta $10\text{ A} / 16\text{ A}$ a $250\text{ V AC}$, rango de apertura $50\ ^\circ\text{C} - 175\ ^\circ\text{C}$ (hasta $205\ ^\circ\text{C}$ UL/CUL). | Corte mecánico directo (NC / NA / reinicio manual). |
+| **BTS7960** | Driver de potencia (medio puente) | Alimentación 5.5 V – 27.5 V, límite de corriente 43 A típ., R_DS(on) ≈ 16 mΩ, protección térmica y contra cortocircuitos. | Lógica 3.3 V / 5 V, PWM hasta 25 kHz, pin de diagnóstico `IS`. |
+| **TEC1-12706** | Celda Peltier (termoeléctrica) | V_max = 14.4 V – 16.4 V, I_max = 6.4 A, Q_max = 50 W – 57 W, ΔT_max = 66 °C – 75 °C, T_max = 138 °C. | Potencia DC (controlada mediante puente H / PWM). |
+| **IRF520** | MOSFET de potencia canal N | V_DS = 100 V, I_D = 9.2 A (25 °C), R_DS(on) = 0.27 Ω (V_GS = 10 V). | Disparo por compuerta (V_GS(th) = 2.0 V – 4.0 V). |
+| **LM2596** | Regulador reductor (Step-Down) | Entrada 4.5 V – 40 V, salida fija (3.3 V, 5 V, 12 V) o ajustable (1.2 V – 37 V) hasta 3 A, frecuencia fija 150 kHz. | Pin de habilitación lógica `ON/OFF` (activo en bajo). |
+| **AM2302 (DHT22)** | Sensor de temperatura y humedad | Alimentación 3.3 V – 5.5 V, rango -40 °C a 80 °C (±0.5 °C) y 0 % – 100 % RH (±2 % RH). | Bus digital propietario de 1 cable (muestreo máx. cada 2 s). |
+| **SSD1306** | Controlador de pantalla OLED | Matriz de 128 × 64 píxeles, lógica V_DD = 1.65 V – 3.3 V, bomba de carga interna para panel (7 V – 15 V). | Configurable por pines `BS[2:0]` (I²C, SPI 3/4 hilos, paralelo 8 bits). |
+| **KSD301** | Termostato bimetálico de seguridad | Capacidad hasta 10 A / 16 A a 250 V AC, rango de apertura 50 °C – 175 °C (hasta 205 °C UL/CUL). | Corte mecánico directo (NC / NA / reinicio manual). |
 
 ## Notas de Integración
 
-* **Control Térmico (Peltier):** El módulo basado en **BTS7960** gestiona la inversión de polaridad y regulación PWM de la celda **TEC1-12706**, permitiendo ciclos de calentamiento y enfriamiento desde microcontroladores con lógica de $3.3\text{ V}$.
+* **Control Térmico (Peltier):** El módulo basado en **BTS7960** gestiona la inversión de polaridad y regulación PWM de la celda **TEC1-12706**, permitiendo ciclos de calentamiento y enfriamiento desde microcontroladores con lógica de 3.3 V.
 * **Protección de Hardware:** El interruptor térmico **KSD301** actúa como corte físico de respaldo ante sobrecalentamiento crítico en la etapa de potencia o disipador.
-* **Etapa de Potencia Auxiliar:** El **IRF520** se emplea para conmutación de cargas auxiliares (como ventiladores de disipación); considerar el nivel de voltaje de compuerta ($V_{GS}$) si se excita directamente a $3.3\text{ V}$.
+* **Etapa de Potencia Auxiliar:** El **IRF520** se emplea para conmutación de cargas auxiliares (como ventiladores de disipación); considerar el nivel de voltaje de compuerta (V_GS) si se excita directamente a 3.3 V.
 * **Alimentación y Sensado:** El regulador **LM2596** reduce la tensión principal de alimentación para abastecer la etapa lógica, la pantalla **SSD1306** y el sensor **DHT22**.
