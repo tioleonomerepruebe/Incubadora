@@ -1,0 +1,14 @@
+# Datasheets de Componentes
+
+Documentación técnica oficial de los 8 componentes principales utilizados en el prototipo de incubadora biológica:
+
+| # | Componente | Función en el sistema | Archivo |
+| :---: | :--- | :--- | :--- |
+| 1 | **ESP32-C3** | Microcontrolador principal (Wi-Fi / API REST / control PWM) | `esp32-c3_datasheet_en.pdf` |
+| 2 | **AM2302 (DHT22)** | Sensor digital de temperatura y humedad relativa | `am2302_dht22_datasheet.pdf` |
+| 3 | **SSD1306** | Controlador de pantalla OLED I2C (128×64 px) | `ssd1306_datasheet.pdf` |
+| 4 | **BTS7960B / BTN7960** | Driver puente H para etapa de potencia Peltier (módulo IBT-2) | `btn7960_bts7960b_datasheet.pdf` |
+| 5 | **TEC1-12706** | Celda termoeléctrica Peltier (calefacción / enfriamiento) | `tec1-12706_datasheet.pdf` |
+| 6 | **LM2596** | Regulador reductor DC-DC (step-down) | `lm2596_datasheet.pdf` |
+| 7 | **MOSFET (ej. IRLZ44N)** | Etapa de conmutación para control del ventilador | `mosfet_ventilador_datasheet.pdf` |
+| 8 | **[Componente 8]** | [Función en el sistema] | `componente_8_datasheet.pdf` |
