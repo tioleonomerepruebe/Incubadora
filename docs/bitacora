@@ -1,0 +1,43 @@
+# Bitácora del Proyecto — Sistema de Control de Temperatura para Incubadora
+
+**Curso:** Electrónica Biomédica (Sección 1)  
+**Grupo:** N° 3  
+**Integrantes:** Fernanda Cornejo, Nicoletta Iannuzzi, Agustina Orihuela, Javiera Silva  
+
+---
+
+## Hito 1: Propuesta inicial y arquitectura base (Parte I)
+* **Objetivo definido:** Mantener el interior de la cámara térmica (cooler) cerca de 37 °C, con referencia configurable entre 30 °C y 40 °C.
+* **Selección inicial de componentes:** Calefactor PTC de 12 V con control encendido/apagado (relé/MOSFET), sensor analógico TMP36, microcontrolador Arduino genérico, pantalla OLED y fuente de 12 V (2–3 A) con regulador lineal LM7805.
+* **Limitación detectada:** El sistema solo podía calentar de forma pasiva; ante un sobrepaso térmico por encima de la referencia, no existía capacidad de enfriamiento activo para estabilizar rápidamente la cámara.
+
+---
+
+## Hito 2: Rediseño de hardware y cambio de alcance (Parte II)
+* **Cambio de actuador y etapa de potencia:** Se reemplazó el calefactor PTC por una celda Peltier TEC1-12706 con disipador y ventilador externo, controlada mediante un puente H de alta corriente BTS7960. Esto permite invertir la polaridad para calentar o enfriar ante sobrepasos, operando con control por histéresis de tres estados (calentar, reposo, enfriar) y PWM de baja frecuencia.
+* **Actualización de sensores y microcontrolador:** Se migró al microcontrolador ESP32-C3 Supermini (3,3 V, conectividad Wi-Fi/BLE) y se incorporaron dos sensores digitales DHT22 (AM2302) para obtener lecturas calibradas independientes del ADC y detectar fallas por discrepancia entre sensores.
+* **Alimentación e interfaz de usuario:** Se actualizó la fuente a 12 V / 10 A con módulo reductor buck LM2596 a 5 V para evitar la disipación térmica de un regulador lineal. Se integró una pantalla OLED I2C (SSD1306), 3 pulsadores (SET, UP, DOWN) y 3 LEDs indicadores de estado (verde: en rango, amarillo: Peltier activa, rojo: alarma).
+* **Protecciones de seguridad:** Se añadieron un fusible de 10 A y un termostato bimetálico KSD301 (250 V, 10 A) en serie con la alimentación de potencia del puente H, independientes del firmware.
+
+---
+
+## Hito 3: Diseño esquemático y layout de PCB en KiCad
+* **Separación de potencia y lógica:** Se diseñó la PCB de integración para manejar únicamente señales de control (3,3 V) y alimentación lógica (12 V → 5 V → 3,3 V). La corriente elevada de la celda Peltier (~6 A) se cableó directamente desde la fuente de 12 V al puente H BTS7960 por fuera de la placa.
+* **Validación y corrección de errores de diseño:**
+  * Se corrigió el etiquetado del sensor DHT22 en el esquemático (terminal `DATA` de 1 hilo en GPIO4 en lugar de bus I2C `SDA`).
+  * Se fijaron en bajo las salidas PWM hacia el puente H mediante resistencias para evitar que la Peltier se energice accidentalmente durante un reinicio del ESP32-C3.
+  * Se verificaron los footprints físicos de borneras de 5 mm, sockets del ESP32-C3, resistencias THT y conectores antes de exportar los archivos de fabricación.
+
+---
+
+## Hito 4: Fabricación, ensamblaje físico y montaje
+* **Fabricación y soldadura:** Se fabricó la PCB diseñada en KiCad y se soldaron los componentes pasivos, borneras, pulsadores, LEDs y sockets para el microcontrolador, pantalla OLED y módulo buck LM2596.
+* **Acondicionamiento térmico:** Se ensambló el kit Peltier TEC1-12706 con su disipador y ventilador exterior, junto con el mini ventilador DC interno (12 V) encargado de homogeneizar el aire y reducir gradientes térmicos dentro del cooler.
+
+---
+
+## Hito 5: Desarrollo de firmware y aplicación web (Parte III)
+* **Firmware (ESP32-C3):** Programación en Arduino IDE integrando lectura de sensores DHT22 (`DHT`), interfaz gráfica en pantalla OLED (`Adafruit_GFX` y `Adafruit_SSD1306`), lógica de histéresis de tres estados con salida PWM al puente H BTS7960, manejo de botones con antirrebote y servidor/comunicación para monitoreo.
+* **Software (Aplicación web):** Desarrollo de la interfaz web (Vite/React) para visualizar variables del sistema y facilitar el monitoreo del estado de la incubadora.
+* **Pruebas de integración:** Verificación de tensiones de alimentación (12 V, 5 V y 3,3 V) antes de montar el ESP32-C3, pruebas de actuación en modo calentamiento/enfriamiento y validación de la respuesta térmica de la cámara.
+```[cite: 7, 8, 9, 10, 11, 13, 14, 15, 16, 17, 18]
