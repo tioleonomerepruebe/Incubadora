@@ -1,5 +1,4 @@
-# Incubadora <img width="989" height="413" alt="Captura de pantalla 2026-11-30 a la(s) 5 23 53 p  m" src="https://github.com/user-attachments/assets/e7334e48-8d32-4917-8bf7-dbed8944fb3f" />
-
+# Incubadora
 
 ## 1. Estado y Versión
 
