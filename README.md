@@ -3,7 +3,8 @@
 ## 1. Estado y Versión
 
 - **Versión presentada:** `v1.0-defensa` (Commit de referencia: `
-c2654a1
+e611c46
+
 `).
 - **Funcionalidades operativas:**
   - Adquisición de temperatura (°C) y humedad relativa (%) cada `2000 ms` mediante sensor digital **DHT22** (`GPIO 9`).
