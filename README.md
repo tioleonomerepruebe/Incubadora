@@ -3,7 +3,8 @@
 ## 1. Estado y Versión
 
 - **Versión presentada:** `v1.0-defensa` (Commit de referencia: `
-e611c46
+
+7e90c94
 
 `).
 - **Funcionalidades operativas:**
