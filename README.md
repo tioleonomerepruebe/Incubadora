@@ -2,7 +2,9 @@
 
 ## 1. Estado y Versión
 
-- **Versión presentada:** `v1.0-defensa` (Commit de referencia: `744a44c`).
+- **Versión presentada:** `v1.0-defensa` (Commit de referencia: `
+c2654a1
+`).
 - **Funcionalidades operativas:**
   - Adquisición de temperatura (°C) y humedad relativa (%) cada `2000 ms` mediante sensor digital **DHT22** (`GPIO 9`).
   - Control térmico en lazo cerrado por histéresis de 3 estados (`±0.5 °C` alrededor de `37.0 °C`) sobre una celda Peltier `TEC1-12706` mediante puente H **BTS7960** (`RPWM` en `GPIO 7` para calentamiento y `LPWM` en `GPIO 8` para enfriamiento).
