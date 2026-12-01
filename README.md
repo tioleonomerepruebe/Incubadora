@@ -18,7 +18,8 @@
 ## 2. Arquitectura del Sistema y Estructura del Repositorio
 
 ### Diagrama de Bloques
-<img width="975" height="412" alt="Diagrama de bloques actualizado" src="https://github.com/user-attachments/assets/f65bf4b0-6edc-4f02-8322-d5267cac6ee4" />
+<img width="863" height="365" alt="Captura de pantalla 2026-11-30 a la(s) 9 48 50 p  m" src="https://github.com/user-attachments/assets/61bf819f-3b22-4928-b76f-5ffff1e86895" />
+
 
 ### Flujo de Señales (Hardware ↔ Firmware)
 
