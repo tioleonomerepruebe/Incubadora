@@ -51,8 +51,8 @@ c2654a1
 
 ### Librerías Requeridas (Gestor de Librerías)
 1. **ArduinoJson** by Benoit Blanchon (`v7.x`).
-2. **DHT sensor library** by Adafruit (junto con **Adafruit Unified Sensor**).
-3. **Adafruit SSD1306** y **Adafruit GFX Library** (para la pantalla OLED I2C).
+2. **DHT sensor library** by Adafruit (incluyendo **Adafruit Unified Sensor**).
+3. **Adafruit GFX Library** y **Adafruit SSD1306** (para la pantalla OLED I2C).
 4. *Librerías integradas en el core ESP32:* `WiFi.h`, `WebServer.h` y `Wire.h`.
 
 ### Configuración en Arduino IDE (`Herramientas / Tools`)
